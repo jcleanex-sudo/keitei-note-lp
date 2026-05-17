@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競艇×NOTE 収益化システム | KEITEI NOTE MONETIZATION 2026</title>
+<meta name="description" content="メアド1つで、稼げるNOTEが届く。noteアカウント代理開設・記事構築・集客動線・AI予想配信まで。稼ぐ仕組みを、丸ごと納品します。">
+<style>
+  :root {
+    --gold: #B8962E;
+    --gold-light: #D4AF37;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --gray: #888888;
+    --gray-light: #aaaaaa;
+    --white: #f5f5f5;
+    --border: rgba(184,150,46,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  .header-badge {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .header-title {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 48px;
+  }
+
+  .hero-headline {
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+
+  .hero-headline .line1 { color: var(--white); }
+  .hero-headline .line2 { color: var(--gray); }
+  .hero-headline .line3 {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--gray-light);
+    max-width: 540px;
+    line-height: 1.9;
+    margin-bottom: 56px;
+  }
+
+  /* ─── PRICE CARD ─── */
+  .price-card {
+    border: 1px solid var(--border);
+    padding: 36px;
+    background: var(--dark2);
+    max-width: 480px;
+  }
+
+  .price-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .price-main {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .price-main span { font-size: 24px; font-weight: 400; }
+  .price-note { font-size: 12px; color: var(--gray); margin-bottom: 24px; }
+
+  .price-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 120px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+
+  .section-intro {
+    font-size: 14px;
+    color: var(--gray-light);
+    max-width: 580px;
+    margin-bottom: 64px;
+    line-height: 1.9;
+  }
+
+  /* ─── DIFFERENTIATOR ─── */
+  .diff-statement {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    text-align: center;
+    padding: 80px 0;
+    line-height: 1.6;
+  }
+
+  .diff-statement u { color: var(--gold); text-decoration-color: var(--gold); }
+
+  /* ─── ITEMS GRID ─── */
+  .items-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .item-card {
+    background: var(--dark2);
+    padding: 32px 36px;
+    transition: background 0.2s;
+  }
+
+  .item-card:hover { background: var(--dark3); }
+
+  .item-num {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .item-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .item-desc {
+    font-size: 13px;
+    color: var(--gray-light);
+    line-height: 1.8;
+  }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 20px;
+  }
+
+  .pricing-card {
+    background: var(--dark2);
+    padding: 36px;
+  }
+
+  .pricing-card .p-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .pricing-card .p-amount {
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .pricing-card .p-amount.small { font-size: 36px; }
+  .pricing-card .p-unit { font-size: 18px; font-weight: 400; }
+  .pricing-card .p-desc { font-size: 13px; color: var(--gray-light); line-height: 1.7; }
+
+  .pricing-note {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+
+  /* ─── SIMULATION ─── */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .sim-card {
+    background: var(--dark2);
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .sim-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+
+  .sim-amount {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gray-light);
+    margin-bottom: 8px;
+  }
+
+  .sim-unit { font-size: 14px; color: var(--gray); margin-bottom: 16px; }
+  .sim-multiplier { font-size: 12px; color: var(--gold); margin-bottom: 12px; letter-spacing: 0.1em; }
+
+  .sim-result {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  .sim-result-label { font-size: 12px; color: var(--gray-light); margin-top: 6px; }
+
+  /* ─── FLOW ─── */
+  .flow-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+  .flow-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    background: var(--dark2);
+    transition: background 0.2s;
+  }
+
+  .flow-item:hover { background: var(--dark3); }
+
+  .flow-num {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    padding: 32px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .flow-content { padding: 32px 36px; }
+  .flow-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .flow-desc { font-size: 13px; color: var(--gray-light); line-height: 1.8; }
+
+  /* ─── SCOPE ─── */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .scope-card { background: var(--dark2); padding: 40px; }
+
+  .scope-header {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .scope-header.include { color: var(--gold); }
+  .scope-header.not-include { color: #e57373; }
+
+  .scope-list { list-style: none; }
+
+  .scope-list li {
+    font-size: 13px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--gray-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .scope-list li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .scope-list.not li::before { color: #e57373; }
+
+  /* ─── AVAILABILITY ─── */
+  .availability-box {
+    border: 1px solid var(--border);
+    padding: 80px;
+    text-align: center;
+  }
+
+  .availability-box p {
+    font-size: 15px;
+    color: var(--gray-light);
+    margin-bottom: 32px;
+  }
+
+  .slots-number {
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .slots-label { font-size: 24px; color: var(--white); }
+
+  /* ─── HOW TO START ─── */
+  .steps { display: flex; flex-direction: column; gap: 1px; background: var(--border); margin-bottom: 64px; }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    background: var(--dark2);
+  }
+
+  .step-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .step-content { padding: 28px 32px; }
+  .step-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .step-desc { font-size: 13px; color: var(--gray-light); line-height: 1.7; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    text-align: center;
+    padding: 48px;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .cta-message {
+    font-size: 15px;
+    color: var(--gray-light);
+    margin-bottom: 8px;
+  }
+
+  .cta-urgency {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 36px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 20px 56px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .cta-button:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    text-align: center;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+
+  .footer-disclaimers { display: flex; flex-direction: column; gap: 6px; }
+
+  .footer-disclaimers p {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    header { padding: 16px 24px; }
+    .hero { padding: 60px 24px; }
+    section { padding: 80px 24px; }
+    .sim-grid { grid-template-columns: 1fr; }
+    .scope-grid { grid-template-columns: 1fr; }
+    .availability-box { padding: 48px 24px; }
+    .slots-number { font-size: 80px; }
+    footer { padding: 32px 24px; }
+    .price-main { font-size: 40px; }
+    .flow-num { font-size: 32px; padding: 24px 16px; }
+    .flow-item { grid-template-columns: 56px 1fr; }
+    .step-item { grid-template-columns: 52px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge">LIMITED OFFER / 5 SLOTS</div>
+  <div class="header-title">KEITEI × NOTE / MONETIZATION 2026</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="section-label">BOAT RACING NOTE MONETIZATION SYSTEM</div>
+
+  <h1 class="hero-headline">
+    <span class="line1">メアド<span style="color:var(--gold)">1</span>つで、</span><br>
+    <span class="line2">稼げる</span><br>
+    <span class="line3">NOTEが届く。</span>
+  </h1>
+
+  <p class="hero-sub">
+    noteアカウント代理開設・記事構築・集客動線・AI予想配信まで。<br>
+    稼ぐ仕組みを、丸ごと納品します。
+  </p>
+
+  <p class="hero-desc">
+    競艇予想noteで稼ぎたい個人・副業希望者向けに、noteアカウントの代理構築から運営テンプレ・AI予想配信まで完全パッケージで提供。お客様のご対応はメールアドレスのご提供と銀行口座の登録のみ。続けやすい料金設計で、細く長く稼げる仕組みを構築します。
+  </p>
+
+  <div class="price-card">
+    <div class="price-label">INITIAL</div>
+    <div class="price-main">300,000<span>円</span></div>
+    <div class="price-note">初期構築・動線設計・テンプレ一式</div>
+    <hr class="price-divider">
+    <div class="price-label">MONTHLY</div>
+    <div class="price-main" style="font-size:40px">5,000<span>円</span></div>
+    <div class="price-note">保守・月次レポート・技術サポート</div>
+    <hr class="price-divider">
+    <div class="price-label">REVENUE SHARE</div>
+    <div class="price-main" style="font-size:40px">10<span>%</span></div>
+    <div class="price-note">noteの月次売上から精算</div>
+  </div>
+</div>
+
+<!-- DIFFERENTIATOR -->
+<section style="border-top:1px solid var(--border);">
+  <div class="section-label">DIFFERENTIATOR</div>
+  <div class="diff-statement">
+    他にはない<u>AIを搭載した予想システム</u>が、<br>
+    貴方のお仕事を完全サポート 👍
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section>
+  <div class="section-num">01 / WHAT'S INCLUDED</div>
+  <h2 class="section-title">提供するもの</h2>
+  <p class="section-intro">
+    通常個別発注すれば<strong>133万円相当</strong>のパッケージを、初期構築費にすべて含めて提供します。あなたは初日から、稼ぐための完成された装備一式を手にできます。
+  </p>
+
+  <div class="items-grid">
+    <div class="item-card">
+      <div class="item-num">001</div>
+      <div class="item-title">予想配信システム</div>
+      <div class="item-desc">全国24競艇場に対応。レース毎の買い目を完全自動生成・配信。データ分析に基づく独自ロジック搭載で、当日朝の配信を自動化。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">002</div>
+      <div class="item-title">note記事テンプレート 30種類</div>
+      <div class="item-desc">無料予想・有料予想・的中報告・コラム・選手紹介・販売誘導。SEO構成済みでコピペ投稿可能、検索流入も狙える設計。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">003</div>
+      <div class="item-title">X集客テンプレート 50パターン</div>
+      <div class="item-desc">朝の挨拶／予告／直前／的中報告／販売告知／曜日別／競艇場別。X単体で完結する集客→note誘導の導線設計済み。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">004</div>
+      <div class="item-title">LINE運用パック（オプション）</div>
+      <div class="item-desc">将来追加したくなった時のための運用テンプレ。リッチメニュー設計、自動応答テンプレ、配信文面50パターン一式。X運用が軌道に乗ってから検討可能。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">005</div>
+      <div class="item-title">キャラクター・人格設計</div>
+      <div class="item-desc">あなただけのペルソナを一緒に構築。プロフィール・口調・世界観の設計、SNSアイキャッチの方向性まで提案。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">006</div>
+      <div class="item-title">競合分析・ポジショニング</div>
+      <div class="item-desc">既存競艇予想家のリサーチを実施し、差別化ポイントとターゲット顧客像を明確化。市場での立ち位置を最初から設計。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">007</div>
+      <div class="item-title">集客ファネル完全設計図</div>
+      <div class="item-desc">X→note販売記事の導線図と各ステップの転換率目標を可視化。LINE追加時の動線も含めて納品。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">008</div>
+      <div class="item-title">noteアカウント代理開設・構築</div>
+      <div class="item-desc">ご提供いただいたメールアドレスでnoteアカウントを開設、プロフィール・初期記事3本・有料予想動線まで完全構築して納品。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">009</div>
+      <div class="item-title">予想ロジック個別チューニング</div>
+      <div class="item-desc">クライアントの得意な競艇場・予想スタイルに合わせてロジックを調整。他クライアントと内容が被らない設計。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">010</div>
+      <div class="item-title">法令遵守セルフチェックシート</div>
+      <div class="item-desc">景表法・特商法・消費者契約法の確認項目、NG表現リスト、リスク回避ガイドライン。コンプラ対応を簡素化。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">011</div>
+      <div class="item-title">30日間ローンチ併走サポート</div>
+      <div class="item-desc">ローンチ後30日間、運用相談を無制限で対応。投稿レビュー、戦略アドバイス、初期売上の立ち上げまで伴走。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">012</div>
+      <div class="item-title">月次運用レポート＋改善提案</div>
+      <div class="item-desc">アクセス・購入・的中の分析と、翌月のアクションプランを毎月レポートで提供。数値改善の具体策まで明示。</div>
+    </div>
+    <div class="item-card">
+      <div class="item-num">013</div>
+      <div class="item-title">月次売上精算サポート</div>
+      <div class="item-desc">毎月noteの売上ダッシュボードを当方で確認し、精算明細を作成。お客様の自己集計の手間ゼロ。</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="section-num">02 / PRICING</div>
+  <h2 class="section-title">料金構造</h2>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="p-label">初期費用</div>
+      <div class="p-amount">¥300,000</div>
+      <div class="p-desc">契約時一括。noteアカウント代理開設・動線設計・テンプレ・予想システム接続まで一式。</div>
+    </div>
+    <div class="pricing-card">
+      <div class="p-label">月額保守</div>
+      <div class="p-amount small">¥5,000<span class="p-unit">/月</span></div>
+      <div class="p-desc">毎月自動引き落とし。月次レポート・技術対応を含む。</div>
+    </div>
+    <div class="pricing-card">
+      <div class="p-label">売上連動</div>
+      <div class="p-amount">10<span class="p-unit">%</span></div>
+      <div class="p-desc">毎月noteの売上を当方で確認し、10%を翌月請求。お客様が自己集計する手間なし。</div>
+    </div>
+    <div class="pricing-card">
+      <div class="p-label">最低契約期間</div>
+      <div class="p-amount small">6<span class="p-unit">ヶ月</span></div>
+      <div class="p-desc">以降は自動更新。中途解約は契約条項に従います。</div>
+    </div>
+  </div>
+  <div class="pricing-note">※note利用料、銀行振込手数料等の運営費はお客様ご負担となります。</div>
+</section>
+
+<!-- REVENUE SIMULATION -->
+<section>
+  <div class="section-num">03 / REVENUE SIMULATION</div>
+  <h2 class="section-title">月の取り分シミュレーション</h2>
+
+  <div class="sim-grid">
+    <div class="sim-card">
+      <div class="sim-label">CONSERVATIVE</div>
+      <div class="sim-amount">30,000<span style="font-size:20px">円</span></div>
+      <div class="sim-unit">月間note売上</div>
+      <div class="sim-multiplier">×10%控除後</div>
+      <div class="sim-result">27,000<span style="font-size:18px">円</span></div>
+      <div class="sim-result-label">あなたの取り分（月）</div>
+    </div>
+    <div class="sim-card">
+      <div class="sim-label">REALISTIC</div>
+      <div class="sim-amount">100,000<span style="font-size:20px">円</span></div>
+      <div class="sim-unit">月間note売上</div>
+      <div class="sim-multiplier">×10%控除後</div>
+      <div class="sim-result">90,000<span style="font-size:18px">円</span></div>
+      <div class="sim-result-label">あなたの取り分（月）</div>
+    </div>
+    <div class="sim-card">
+      <div class="sim-label">UPSIDE</div>
+      <div class="sim-amount">300,000<span style="font-size:20px">円</span></div>
+      <div class="sim-unit">月間note売上</div>
+      <div class="sim-multiplier">×10%控除後</div>
+      <div class="sim-result">270,000<span style="font-size:18px">円</span></div>
+      <div class="sim-result-label">あなたの取り分（月）</div>
+    </div>
+  </div>
+  <div class="pricing-note" style="margin-top:16px;">※note手数料・決済手数料は含まず。実際の売上は運営状況により変動します。</div>
+</section>
+
+<!-- SYSTEM FLOW -->
+<section>
+  <div class="section-num">04 / SYSTEM FLOW</div>
+  <h2 class="section-title">収益化のしくみ</h2>
+  <p class="section-intro">集客から決済までの動線は、すべてパッケージ内で構築済み。あなたは投稿と運営に集中できます。</p>
+
+  <div class="flow-list">
+    <div class="flow-item">
+      <div class="flow-num">01</div>
+      <div class="flow-content">
+        <div class="flow-title">X / note</div>
+        <div class="flow-desc">予想を元にした投稿で集客。テンプレ完備。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">02</div>
+      <div class="flow-content">
+        <div class="flow-title">note誘導</div>
+        <div class="flow-desc">XからnoteへのDM・固定ツイートでの動線設計。LINE追加はオプション。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">03</div>
+      <div class="flow-content">
+        <div class="flow-title">note有料予想</div>
+        <div class="flow-desc">構築済みnoteで予想記事を販売。テンプレで投稿も簡単。</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">04</div>
+      <div class="flow-content">
+        <div class="flow-title">月次精算</div>
+        <div class="flow-desc">noteの売上を当方が月次で確認。10%控除した90%があなたに残る。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE OF WORK -->
+<section>
+  <div class="section-num">05 / SCOPE OF WORK</div>
+  <h2 class="section-title">責任の範囲</h2>
+  <p class="section-intro">当方はシステムと動線の提供、クライアント様は運営とコンテンツ責任。役割を明確に分けることで、長期的に安定したパートナーシップを実現します。</p>
+
+  <div class="scope-grid">
+    <div class="scope-card">
+      <div class="scope-header include">[ WE PROVIDE ]</div>
+      <ul class="scope-list">
+        <li>noteアカウントの代理開設と完全構築</li>
+        <li>予想配信システムの提供と稼働保証</li>
+        <li>記事テンプレ・投稿テンプレ一式</li>
+        <li>集客動線（X中心）の設計と納品</li>
+        <li>LINE運用テンプレ提供（将来追加時）</li>
+        <li>月次の売上確認と精算明細作成</li>
+        <li>30日間ローンチ伴走サポート</li>
+        <li>月次レポートと改善提案</li>
+        <li>システム障害時の技術対応</li>
+      </ul>
+    </div>
+    <div class="scope-card">
+      <div class="scope-header not-include">[ NOT INCLUDED ]</div>
+      <ul class="scope-list not">
+        <li>予想の的中保証（統計予測のため）</li>
+        <li>納品後の記事投稿・SNS運用代行</li>
+        <li>顧客対応・クレーム対応・返金対応</li>
+        <li>銀行口座の登録（お客様ご自身で実施）</li>
+        <li>確定申告・税務処理</li>
+        <li>note利用料・運営諸費用の負担</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+<section>
+  <div class="section-num">06 / AVAILABILITY</div>
+  <h2 class="section-title">募集枠</h2>
+
+  <div class="availability-box">
+    <p>品質維持のため、<br>受け入れ枠を制限しています。</p>
+    <div class="slots-number">5</div>
+    <div class="slots-label">名まで</div>
+  </div>
+</section>
+
+<!-- HOW TO START -->
+<section>
+  <div class="section-num">07 / HOW TO START</div>
+  <h2 class="section-title">申込みの流れ</h2>
+
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">お問い合わせ・ヒアリング</div>
+        <div class="step-desc">フォームよりご連絡。30分の無料オンライン面談で適合性を判断します。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">契約書の締結</div>
+        <div class="step-desc">業務委託契約書に署名。責任範囲・料金・期間を明文化。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">初期構築（2〜3週間）</div>
+        <div class="step-desc">noteアカウント代理開設・動線設計・予想システム接続・テンプレ納品まで一気通貫。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">運用開始・月次サポート</div>
+        <div class="step-desc">納品後すぐ運用可能。月次レポートで継続的に改善。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <p class="cta-message">今すぐ始める。</p>
+    <p class="cta-urgency">残り枠が埋まり次第、次回募集は未定です。<br>まずは無料相談でご質問・ご要望をお聞かせください。</p>
+    <a href="mailto:j.cleanex@gmail.com?subject=競艇note収益化 無料相談申込み" class="cta-button">無料相談を申し込む →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 KEITEI NOTE LEASE PROGRAM</div>
+  <div class="footer-disclaimers">
+    <p>※本サービスはシステム提供業務であり、ギャンブル行為の代行・斡旋ではありません。</p>
+    <p>※予想は過去データに基づく統計的予測であり、的中を保証するものではありません。</p>
+    <p>※競艇は20歳以上の方が対象です。投資は自己責任にてお願いします。</p>
+  </div>
+</footer>
+
+</body>
+</html>
