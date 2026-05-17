@@ -465,6 +465,45 @@
   }
 
   /* ─── FOOTER ─── */
+  .footer-operator {
+    display: inline-block;
+    text-align: left;
+    border: 1px solid var(--border);
+    padding: 28px 40px;
+    margin-bottom: 40px;
+    background: var(--dark2);
+    min-width: 320px;
+  }
+
+  .footer-operator-title {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-operator table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .footer-operator td {
+    font-size: 12px;
+    color: var(--gray-light);
+    padding: 6px 0;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .footer-operator td:first-child {
+    color: var(--gray);
+    width: 72px;
+    white-space: nowrap;
+    padding-right: 16px;
+  }
+
   footer {
     border-top: 1px solid var(--border);
     padding: 48px;
@@ -825,7 +864,17 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-copy">© 2026 KEITEI NOTE LEASE PROGRAM</div>
+  <div class="footer-operator">
+    <div class="footer-operator-title">運営者情報</div>
+    <table>
+      <tr><td>屋号</td><td>ys'security</td></tr>
+      <tr><td>代表者</td><td>瀬戸 良太</td></tr>
+      <tr><td>所在地</td><td>福岡県福岡市博多区板付6-4-28-301</td></tr>
+      <tr><td>連絡先</td><td><a href="mailto:j.cleanex@gmail.com" style="color:var(--gold-light);text-decoration:none;">j.cleanex@gmail.com</a></td></tr>
+    </table>
+  </div>
+
+  <div class="footer-copy">© 2026 ys'security All Rights Reserved.</div>
   <div class="footer-disclaimers">
     <p>※本サービスはシステム提供業務であり、ギャンブル行為の代行・斡旋ではありません。</p>
     <p>※予想は過去データに基づく統計的予測であり、的中を保証するものではありません。</p>
